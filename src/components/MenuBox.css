@@ -1,0 +1,157 @@
+.menu-box {
+  position: relative;
+  max-width: 1400px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-box.closed {
+  width: 380px;
+  height: 380px;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Open state - background appears with delay after box fades */
+.menu-box.open {
+  width: 100%;
+  height: auto;
+  min-height: 80vh;
+  background: linear-gradient(145deg, #252540 0%, #1e1e35 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+  border-radius: 30px;
+  animation: fadeInBg 0.3s ease-out 0.4s both;
+}
+
+@keyframes fadeInBg {
+  from { 
+    background: transparent;
+    box-shadow: none;
+    border-color: transparent;
+  }
+  to { 
+    background: linear-gradient(145deg, #252540 0%, #1e1e35 100%);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.menu-box.landed.closed {
+  animation: boxFloat 4s ease-in-out infinite;
+}
+
+@keyframes boxFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Pizza Box */
+.pizza-box-3d {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+
+.box-lid-top {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #d4b896, #c9a882, #b89668);
+  border-radius: 8px;
+  border: 3px solid #a08060;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  overflow: hidden;
+  position: relative;
+}
+
+.pizza-illustration {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 120px;
+  height: 120px;
+}
+
+.pizza-drawing { width: 100%; height: 100%; opacity: 0.8; }
+
+.doodles { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
+.doodle { position: absolute; opacity: 0.6; }
+.doodle-slice { width: 45px; height: 45px; bottom: 60px; left: 25px; }
+.doodle-heart { width: 20px; height: 20px; top: 30px; left: 40px; }
+.doodle-leaf { width: 25px; height: 25px; bottom: 30px; right: 30px; }
+
+.brand-area {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.pizza-emoji {
+  font-size: 5rem;
+  display: block;
+  animation: emojiPulse 2s ease-in-out infinite;
+}
+
+@keyframes emojiPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.brand-tagline { font-size: 1rem; color: #5c4033; margin-top: 10px; font-weight: 600; }
+
+.corner-text { position: absolute; font-family: cursive; font-size: 1rem; color: #5c4033; opacity: 0.7; }
+.corner-tl { top: 15px; left: 15px; }
+.corner-tr { top: 50px; right: 150px; }
+.corner-bl { bottom: 100px; left: 20px; }
+.corner-br { bottom: 25px; right: 25px; }
+
+.box-side { position: absolute; background: #a08050; border: 2px solid #8b7355; }
+.box-side-front { bottom: -18px; left: 5px; right: 5px; height: 18px; }
+.box-side-right { top: 5px; bottom: 5px; right: -18px; width: 18px; }
+
+.cta-area { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); }
+.cta-area p { font-size: 0.9rem; color: #5c4033; background: rgba(255,255,255,0.5); padding: 5px 15px; border-radius: 15px; animation: pulse 2s infinite; }
+
+@keyframes pulse { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+
+/* Menu Content */
+.menu-content { width: 100%; padding: 2rem; }
+
+.menu-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, #ffd700, #ff6b6b, #4ecdc4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bento-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(280px, auto); gap: 1.5rem; }
+.bento-grid > *:nth-child(3) { grid-row: span 2; }
+.bento-grid > *:nth-child(5) { grid-column: span 2; }
+
+.add-to-cart-btn { display: block; margin: 2rem auto 0; padding: 1rem 3rem; font-size: 1.2rem; color: white; background: linear-gradient(135deg, #ff6b6b, #ee5a24); border: none; border-radius: 50px; cursor: pointer; }
+
+@media (max-width: 1200px) {
+  .bento-grid { grid-template-columns: repeat(3, 1fr); }
+  .bento-grid > *:nth-child(3) { grid-row: span 1; }
+  .bento-grid > *:nth-child(5) { grid-column: span 1; }
+}
+
+@media (max-width: 900px) { .bento-grid { grid-template-columns: repeat(2, 1fr); } }
+
+@media (max-width: 600px) {
+  .menu-box.closed { width: 300px; height: 300px; }
+  .bento-grid { grid-template-columns: 1fr; }
+  .bento-grid > * { grid-column: span 1 !important; grid-row: span 1 !important; }
+  .pizza-emoji { font-size: 4rem; }
+}
